@@ -1,0 +1,57 @@
+tables:
+    adyen_notification:
+        converters:
+            additional_data:
+                converter: 'serializedData'
+                parameters:
+                    converters:
+                        shopperEmail:
+                            converter: 'randomizeEmail'
+                        shopperName:
+                            converter: 'anonymizeText'
+                        cardHolderName:
+                            converter: 'anonymizeText'
+                        'billingAddress.street':
+                            converter: 'anonymizeText'
+                        'billingAddress.city':
+                            converter: 'anonymizeText'
+                        'billingAddress.postalCode':
+                            converter: 'randomizeNumber'
+                        'billingAddress.houseNumberOrName':
+                            converter: 'anonymizeText'
+            reason:
+                converter: 'anonymizeText'
+            error_message:
+                converter: 'anonymizeText'
+
+    adyen_state_data:
+        converters:
+            state_data:
+                converter: 'anonymizeText'
+
+    adyen_payment_response:
+        converters:
+            response:
+                converter: 'anonymizeText'
+
+    paypal_billing_agreement:
+        skip_conversion_if: 'strpos({{method_code}}, "adyen") === false'
+        converters:
+            agreement_data:
+                converter: 'jsonData'
+                parameters:
+                    converters:
+                        card.holderName:
+                            converter: 'anonymizeText'
+                        card.number:
+                            converter: 'anonymizeNumber'
+                        bank.iban:
+                            converter: 'anonymizeText'
+                        bank.ownerName:
+                            converter: 'anonymizeText'
+                        lastKnownShopperEmail:
+                            converter: 'randomizeEmail'
+                        'tokenDetails.tokenData.EmailId':
+                            converter: 'randomizeEmail'
+            agreement_label:
+                converter: 'anonymizeText'
