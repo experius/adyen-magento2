@@ -1,5 +1,7 @@
 tables:
     adyen_notification:
+        order_by: 'created_at desc, entity_id desc'
+        limit: 500
         converters:
             additional_data:
                 converter: 'serializedData'
@@ -30,6 +32,8 @@ tables:
                 converter: 'anonymizeText'
 
     adyen_payment_response:
+        order_by: 'entity_id desc'
+        limit: 500
         converters:
             response:
                 converter: 'anonymizeText'
