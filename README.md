@@ -99,5 +99,25 @@ If you have a feature request, or spotted a bug or a technical problem, create a
 This module is using the Adyen APIs Library for PHP for all (API) connections to Adyen.
 <a href="https://github.com/Adyen/adyen-php-api-library" target="_blank">This library can be found here</a>
 
+## GDPR anonymization (smile/gdpr-dump)
+
+This module includes a [Smile GDPR Dump](https://github.com/Smile-SA/gdpr-dump) 5.x profile (`gdpr.yaml`) for Adyen-specific database tables. Compose it into your project configuration next to the Magento 2 template:
+
+```yaml
+extends:
+    - 'magento2'
+    - 'vendor/adyen/module-payment/gdpr.yaml'
+
+version: '2.4.7-pX'
+
+database:
+    host: '%env(DB_HOST)%'
+    user: '%env(DB_USER)%'
+    password: '%env(DB_PASSWORD)%'
+    name: '%env(DB_NAME)%'
+```
+
+Run GDPR Dump against your merged `gdpr.yaml` to produce anonymized database dumps for non-production environments.
+
 ## License
 MIT license. For more information, see the LICENSE file.
